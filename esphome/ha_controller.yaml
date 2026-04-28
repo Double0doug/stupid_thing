@@ -1,0 +1,105 @@
+substitutions:
+  device_name: ha_controller
+  friendly_name: Home Assistant Controller
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  platformio_options:
+    board_build.flash_mode: dio
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+  level: DEBUG
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "${friendly_name} Fallback"
+    password: !secret fallback_password
+
+captive_portal:
+
+# Waveshare ESP32-S3 Touch LCD 50 Display Configuration
+spi:
+  clk_pin: GPIO36
+  mosi_pin: GPIO35
+
+# I2C for touch controller
+i2c:
+  sda: GPIO33
+  scl: GPIO32
+  scan: true
+  id: bus_a
+
+# Display - Waveshare ESP32-S3 Touch LCD 5.0
+display:
+  - platform: ili9xxx
+    model: ILI9488
+    spi_id: spi
+    cs_pin: GPIO37
+    dc_pin: GPIO34
+    reset_pin: GPIO48
+    rotation: 0
+    dimensions:
+      width: 480
+      height: 320
+    auto_clear_enabled: true
+    update_interval: 1s
+    id: my_display
+    pages:
+      - id: page1
+        on_page_change:
+          then:
+            - logger.log: "Page changed to page1"
+
+# Touch controller (likely CST816)
+touchscreen:
+  platform: cst816
+  id: ts
+  i2c_id: bus_a
+  interrupt_pin: GPIO21
+
+# Basic sensor for demonstration - internal temperature
+sensor:
+  - platform: internal_temperature
+    name: "ESP Temperature"
+    update_interval: 60s
+
+# System information
+text_sensor:
+  - platform: version
+    name: "ESPHome Version"
+
+# Binary sensor for touch
+binary_sensor:
+  - platform: gpio
+    pin: GPIO21
+    name: "Touch Interrupt"
+    internal: true
+
+# Time
+time:
+  - platform: homeassistant
+    id: homeassistant_time
+    on_time_sync:
+      then:
+        - logger.log: "Time synced with Home Assistant"

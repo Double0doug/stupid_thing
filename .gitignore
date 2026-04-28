@@ -1,0 +1,51 @@
+# ESPHome build artifacts
+esphome/.gitignore
+.esphome/
+build/
+dist/
+
+# Secrets (never commit these!)
+esphome/secrets.yaml
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+ENV/
+
+# IDE
+.vscode/settings.json
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Logs
+*.log
+logs/
+
+# MCP server specific
+.mcp/
+node_modules/
+
+# Test artifacts
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Development
+*.egg-info/
+dist/
+build/

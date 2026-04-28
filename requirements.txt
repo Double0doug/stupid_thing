@@ -1,0 +1,14 @@
+# Home Assistant MCP Server Requirements
+# Install with: uv pip install git+https://github.com/homeassistant-ai/ha-mcp.git
+
+# Note: The homeassistant-mcp package is installed directly from GitHub
+# as it's not yet available on PyPI
+
+# Configuration validation and testing
+aiohttp>=3.8.0
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+psutil>=5.9.0
+
+# Optional: For advanced features
+websockets>=11.0.0

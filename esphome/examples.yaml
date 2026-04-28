@@ -1,0 +1,150 @@
+# Advanced Examples for Waveshare ESP32-S3 Touch LCD 50
+# Uncomment and customize as needed
+
+# ==============================================================================
+# EXAMPLE: Custom Font for Display
+# ==============================================================================
+# font:
+#   - file: "fonts/Roboto-Regular.ttf"
+#     id: roboto_font
+#     size: 24
+#   - file: "fonts/Roboto-Bold.ttf"
+#     id: roboto_bold
+#     size: 32
+
+# ==============================================================================
+# EXAMPLE: Image Support
+# ==============================================================================
+# image:
+#   - file: "images/logo.png"
+#     id: my_logo
+
+# ==============================================================================
+# EXAMPLE: Home Assistant Binary Sensor (Light Status)
+# ==============================================================================
+# binary_sensor:
+#   - platform: homeassistant
+#     entity_id: "light.living_room"
+#     id: living_room_light
+#     on_state:
+#       then:
+#         - logger.log: "Living room light changed"
+
+# ==============================================================================
+# EXAMPLE: Home Assistant Sensor (Temperature from HA)
+# ==============================================================================
+# sensor:
+#   - platform: homeassistant
+#     entity_id: "sensor.bedroom_temperature"
+#     attribute: temperature
+#     id: bedroom_temp_sensor
+#     on_value:
+#       then:
+#         - logger.log: "Bedroom temperature updated"
+
+# ==============================================================================
+# EXAMPLE: Lambda Code for Complex Display Updates
+# ==============================================================================
+# interval:
+#   - interval: 30s
+#     then:
+#       - lambda: |-
+#           ESP_LOGI("main", "Interval triggered");
+#           if (id(my_display).is_setup()) {
+#             // Draw custom content
+#           }
+
+# ==============================================================================
+# EXAMPLE: Button Control for Home Assistant
+# ==============================================================================
+# switch:
+#   - platform: homeassistant
+#     entity_id: "switch.bedroom_fan"
+#     id: bedroom_fan
+#     on_turn_on:
+#       - logger.log: "Fan turned on"
+
+# ==============================================================================
+# EXAMPLE: Multi-page Display with Navigation
+# ==============================================================================
+# display:
+#   - platform: ili9xxx
+#     # ... existing config ...
+#     pages:
+#       - id: page_home
+#         on_page_change:
+#           then:
+#             - logger.log: "Showing home page"
+#       - id: page_climate
+#         on_page_change:
+#           then:
+#             - logger.log: "Showing climate page"
+#       - id: page_lights
+#         on_page_change:
+#           then:
+#             - logger.log: "Showing lights page"
+
+# ==============================================================================
+# EXAMPLE: External I2C Sensors (BME280, etc.)
+# ==============================================================================
+# sensor:
+#   - platform: bme280
+#     i2c_id: bus_a
+#     address: 0x77
+#     temperature:
+#       name: "BME280 Temperature"
+#     humidity:
+#       name: "BME280 Humidity"
+#     pressure:
+#       name: "BME280 Pressure"
+
+# ==============================================================================
+# EXAMPLE: Rotary Encoder Input
+# ==============================================================================
+# sensor:
+#   - platform: rotary_encoder
+#     name: "Rotary Encoder"
+#     pin_a: GPIO1
+#     pin_b: GPIO2
+#     on_clockwise:
+#       then:
+#         - logger.log: "Rotated clockwise"
+#     on_anticlockwise:
+#       then:
+#         - logger.log: "Rotated counter-clockwise"
+
+# ==============================================================================
+# EXAMPLE: GPIO Button for Page Navigation
+# ==============================================================================
+# binary_sensor:
+#   - platform: gpio
+#     pin:
+#       number: GPIO0
+#       mode:
+#         input: true
+#         pullup: true
+#     name: "Button A"
+#     on_press:
+#       then:
+#         - display.page.show: page_home
+#         - component.update: my_display
+
+# ==============================================================================
+# EXAMPLE: Deep Sleep for Power Saving
+# ==============================================================================
+# deep_sleep:
+#   run_duration: 20s
+#   sleep_duration: 2h
+#   wakeup_pin: GPIO21
+
+# ==============================================================================
+# EXAMPLE: MQTT Integration (Alternative to Home Assistant API)
+# ==============================================================================
+# mqtt:
+#   broker: 192.168.1.100
+#   username: mqtt_user
+#   password: !secret mqtt_password
+#   on_message:
+#     - topic: home/control/display
+#       then:
+#         - logger.log: "Display command received"
